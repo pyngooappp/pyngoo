@@ -17,12 +17,37 @@ import { Capacitor } from '@capacitor/core';
 // TANI: ic zaman asimlari (10-25 sn) hic tetiklenmeden yalnizca en distaki 55 sn'lik zaman
 // asimi ateslendi — bu, dynamic import()'un cihazda hic tamamlanmadan takildigini gosteriyor
 // (fonksiyona daha girmeden). Statik import'a gecerek bunu tamamen ortadan kaldiriyoruz.
-import { Purchases } from '@revenuecat/purchases-capacitor';
+import { Purchases, PRODUCT_CATEGORY } from '@revenuecat/purchases-capacitor';
 
 export const isIosNative = (): boolean =>
   Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
 
+export const isAndroidNative = (): boolean =>
+  Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+
+export const isNativeStore = (): boolean =>
+  isIosNative() || isAndroidNative();
+
+export const getActiveStoreType = (): 'apple' | 'google' | 'none' => {
+  if (isIosNative()) return 'apple';
+  if (isAndroidNative()) return 'google';
+  return 'none';
+};
+
 const REVENUECAT_IOS_API_KEY = (import.meta.env.VITE_REVENUECAT_IOS_API_KEY || '').trim();
+const REVENUECAT_GOOGLE_API_KEY = (import.meta.env.VITE_REVENUECAT_GOOGLE_API_KEY || '').trim();
+
+export function getActiveApiKey(): string {
+  if (isIosNative()) return REVENUECAT_IOS_API_KEY;
+  if (isAndroidNative()) return REVENUECAT_GOOGLE_API_KEY;
+  return '';
+}
+
+export function iapAvailable(): boolean {
+  if (isIosNative()) return REVENUECAT_IOS_API_KEY.length > 0;
+  if (isAndroidNative()) return REVENUECAT_GOOGLE_API_KEY.length > 0;
+  return false;
+}
 
 let configuredForUserId: string | null = null;
 
@@ -45,11 +70,13 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 // configure() çağrısını (henüz yapılmadıysa veya önceki deneme hiç bitmediyse) garanti eder.
 async function ensureConfigured(userId: string): Promise<void> {
   if (configuredForUserId === userId) return;
+  const key = getActiveApiKey();
+  if (!key) return;
   try {
     // Webhook (credit_iap_gold) altını bu kimlikle profiles.id'ye eşler; olmazsa
     // satın alma anonim kimliğe yazılır ve altın hiç yüklenmez.
     Purchases.configure({
-      apiKey: REVENUECAT_IOS_API_KEY,
+      apiKey: key,
       appUserID: userId,
     });
   } catch (err) {
@@ -58,17 +85,6 @@ async function ensureConfigured(userId: string): Promise<void> {
   // Native köprünün configure'ı alması için kısa 500ms bekleme
   await new Promise((r) => setTimeout(r, 500));
   configuredForUserId = userId;
-}
-
-// Android mağaza sürümünde Shopier/kripto/havale UI'ı gösterilmez (Google Play politikası);
-// Play Billing (RevenueCat) kurulana kadar Market.tsx "Yakında" bilgisi gösterir.
-export const isAndroidNative = (): boolean =>
-  Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
-
-// RevenueCat anahtarı .env'e girilmeden IAP hiçbir şekilde devreye girmez (uygulama çökmez,
-// yalnızca Market.tsx bu değeri kontrol edip iOS satın alma butonunu gizler).
-export function iapAvailable(): boolean {
-  return isIosNative() && REVENUECAT_IOS_API_KEY.length > 0;
 }
 
 // Uygulama açılışında / kullanıcı giriş yaptığında bir kere çağrılır (Market.tsx mount).
@@ -115,9 +131,17 @@ export async function purchaseGoldProduct(
     await ensureConfigured(userId);
     mark('✅ configure tamam');
 
+    // Android Google Play Billing'de getProducts() varsayilan olarak SUBSCRIPTION arar;
+    // tek seferlik altin paketleri icin NON_SUBSCRIPTION verilmezse Android'de urun bulunamaz.
+    // iOS bu parametreyi yoksayar (her iki platformda guvenlidir).
+    const isSubProduct = productId.includes('.vip.');
+    const productType = isSubProduct
+      ? PRODUCT_CATEGORY.SUBSCRIPTION
+      : PRODUCT_CATEGORY.NON_SUBSCRIPTION;
+
     mark('2. getProducts (' + productId + ')...');
     const { products } = await withTimeout<any>(
-      Purchases.getProducts({ productIdentifiers: [productId] }),
+      Purchases.getProducts({ productIdentifiers: [productId], type: productType }),
       25000,
       'getProducts'
     );
@@ -125,7 +149,8 @@ export async function purchaseGoldProduct(
     const product = products && products[0];
     if (!product) return { status: 'error', message: `steps=${steps.join('>')} | product_not_found` };
 
-    mark('3. purchaseStoreProduct (Apple ödeme penceresi)...');
+    const storeTitle = isAndroidNative() ? 'Google Play' : 'Apple';
+    mark(`3. purchaseStoreProduct (${storeTitle} ödeme penceresi)...`);
     const result = await withTimeout<any>(
       Purchases.purchaseStoreProduct({ product }),
       90000,

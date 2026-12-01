@@ -162,7 +162,8 @@
 - **Platform Ödeme Ayrımı (App Store / Play Store Politikası):** Apple ve Google'ın "sanal para sadece kendi IAP sistemiyle satılır" kuralı SADECE mağazadan dağıtılan uygulama binary'sini kapsar, web sitesini kapsamaz.
   - **Web (tarayıcı):** Shopier/kripto/havale serbest.
   - **iOS app:** SADECE Apple IAP (`iapService.ts`), Shopier/kripto/havale UI'ı hiç gösterilmez.
-  - **Android app:** SADECE Google Play Billing (RevenueCat üzerinden, iOS ile aynı altyapı — henüz kurulmadı), Shopier/kripto/havale UI'ı hiç gösterilmez.
+  - **Android app:** SADECE Google Play Billing (RevenueCat üzerinden, paket adı `com.pyngoo`; 7 altın paketi `com.pyngoo.gold.*` + aylık VIP `com.pyngoo.vip.monthly` aktif, %15 komisyon ve Pub/Sub RTDN bağlı), Shopier/kripto/havale UI'ı hiç gösterilmez.
+    - **Android IAP Kritik Kurallar:** (1) `Purchases.getProducts()` Android'de varsayılan olarak `SUBSCRIPTION` arar — tek seferlik altın paketlerinde `PRODUCT_CATEGORY.NON_SUBSCRIPTION`, VIP için `PRODUCT_CATEGORY.SUBSCRIPTION` verilmesi zorunludur. (2) Google Play abonelik webhook'u `product_id`'ye `:vip-monthly-plan` ekler; `revenuecat-webhook` `:` öncesini temizler. (3) Gradle 8.14.3 derlemesi için `JAVA_HOME=C:\Users\PC\.jdks\jbr-21.0.11` kullanılır (Android Studio'nun varsayılan Java 25 JBR'si major version 69 hatası verir).
   - Uygulama içinden ödeme için web sitesine yönlendiren hiçbir link/buton OLAMAZ (bu da mağaza politikası ihlali sayılır); kullanıcı kendi isteğiyle tarayıcıdan siteye girip oradan öderse bu kısıtlamanın dışındadır.
 - **AdMob Ödüllü Reklam Birimi:** `ca-app-pub-6163702675031285/4424784328` ([admobService.ts](file:///c:/Users/PC/.gemini/antigravity/scratch/anonymous-voice-chat/src/utils/admobService.ts))
 - **GADApplicationIdentifier:** `ca-app-pub-6163702675031285~1338244734` ([Info.plist](file:///c:/Users/PC/.gemini/antigravity/scratch/anonymous-voice-chat/ios/App/App/Info.plist))

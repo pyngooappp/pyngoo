@@ -81,7 +81,10 @@ Deno.serve(async (req: Request) => {
   }
 
   const userId: string | undefined = event.app_user_id;
-  const productId: string | undefined = event.product_id;
+  // Google Play aboneliklerinde RevenueCat product_id'yi "com.pyngoo.vip.monthly:vip-monthly-plan"
+  // seklinde temel plan ekiyle gonderir; ":" oncesini alarak iap_products ile birebir esliyoruz.
+  const rawProductId: string | undefined = event.product_id;
+  const productId: string | undefined = rawProductId ? String(rawProductId).split(":")[0] : undefined;
   const transactionId: string | undefined = event.transaction_id || event.original_transaction_id || event.id;
   const environment: string = String(event.environment || "PRODUCTION").toLowerCase();
   const priceText: string | null = (event.price != null && event.currency)

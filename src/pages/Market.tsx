@@ -23,7 +23,7 @@ import { logTransaction } from '../utils/transactionService';
 import { admobService } from '../utils/admobService';
 import { LegalModal, type LegalModalType } from '../components/LegalModal';
 import { TreasureRewardModal } from '../components/TreasureRewardModal';
-import { isIosNative, isAndroidNative, iapAvailable, purchaseGoldProduct, restoreGoldPurchases } from '../utils/iapService';
+import { isNativeStore, getActiveStoreType, iapAvailable, purchaseGoldProduct, restoreGoldPurchases } from '../utils/iapService';
 
 const WebPaymentMethods = !__IS_IOS__ ? lazy(() => import('../components/WebPaymentMethods')) : null;
 
@@ -106,12 +106,15 @@ export default function Market({ userId }: MarketProps) {
     setApplePurchaseState('processing');
     soundManager.playCoinSound();
 
+    const isGoogle = getActiveStoreType() === 'google';
+    const storeLabel = isGoogle ? 'GOOGLE PLAY' : 'APPLE';
+
     const reportError = (msg: string) => {
       setApplePurchaseState('error');
       setAppleErrorDetail(`[${selectedPackage.appleProductId}] ${msg}`);
       try {
         sendTelegramAlert(
-          `⚠️ <b>APPLE IAP HATASI</b>\n👤 ${profile?.display_name || 'Kullanıcı'} (<code>${userId.slice(0, 8)}</code>)\n🪙 <b>Ürün:</b> ${selectedPackage.appleProductId}\n❗ <b>Hata:</b> ${msg}`
+          `⚠️ <b>${storeLabel} IAP HATASI</b>\n👤 ${profile?.display_name || 'Kullanıcı'} (<code>${userId.slice(0, 8)}</code>)\n🪙 <b>Ürün:</b> ${selectedPackage.appleProductId}\n❗ <b>Hata:</b> ${msg}`
         );
       } catch (_) {}
     };
@@ -141,11 +144,11 @@ export default function Market({ userId }: MarketProps) {
       return;
     }
 
-    // Apple ödemeyi onayladı. Altın İSTEMCİDE eklenmez; RevenueCat webhook -> credit_iap_gold
-    // sunucuda ekler, biz bunu profiles realtime aboneliğinden yakalarız (bkz. yukarıdaki profileChan).
+    // Satın alma onaylandı. Altın İSTEMCİDE eklenmez; RevenueCat webhook -> credit_iap_gold
+    // sunucuda ekler, biz bunu profiles realtime aboneliğinden yakalarız (bkz. profileChan).
     try {
       sendTelegramAlert(
-        `🍏 <b>APPLE IAP SATIN ALMA ONAYLANDI</b>\n👤 <b>Kullanıcı:</b> ${profile?.display_name || 'Kullanıcı'} (<code>${userId.slice(0, 8)}</code>)\n🪙 <b>Ürün:</b> ${selectedPackage.appleProductId}`
+        `${isGoogle ? '🤖' : '🍏'} <b>${storeLabel} IAP SATIN ALMA ONAYLANDI</b>\n👤 <b>Kullanıcı:</b> ${profile?.display_name || 'Kullanıcı'} (<code>${userId.slice(0, 8)}</code>)\n🪙 <b>Ürün:</b> ${selectedPackage.appleProductId}`
       );
     } catch (_) {}
     applePendingRef.current = selectedPackage;
@@ -158,8 +161,9 @@ export default function Market({ userId }: MarketProps) {
     setAppleRestoreMsg(res.success ? t('market_restore_success') : t('market_restore_error'));
   };
 
-  const renderApplePurchasePanel = () => {
+  const renderNativePurchasePanel = () => {
     if (!selectedPackage) return null;
+    const isGoogle = getActiveStoreType() === 'google';
 
     if (!iapAvailable()) {
       return (
@@ -168,7 +172,7 @@ export default function Market({ userId }: MarketProps) {
           borderRadius: '16px', padding: '16px', textAlign: 'center',
           color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem', lineHeight: '1.4'
         }}>
-          {t('market_apple_unavailable')}
+          {isGoogle ? t('market_google_unavailable', 'Google Play ödeme altyapısı hazırlanıyor. Lütfen daha sonra tekrar deneyiniz.') : t('market_apple_unavailable')}
         </div>
       );
     }
@@ -179,12 +183,14 @@ export default function Market({ userId }: MarketProps) {
           background: 'rgba(0, 230, 118, 0.14)', border: '1.5px solid #00e676',
           borderRadius: '16px', padding: '16px', textAlign: 'center', animation: 'fadeIn 0.2s ease'
         }}>
-          <div style={{ fontSize: '1.8rem', marginBottom: '4px' }}>🍏</div>
+          <div style={{ fontSize: '1.8rem', marginBottom: '4px' }}>{isGoogle ? '🤖' : '🍏'}</div>
           <h4 style={{ color: '#00e676', margin: '0 0 4px 0', fontSize: '1rem', fontWeight: '800' }}>
-            {t('market_apple_success_title')}
+            {isGoogle ? t('market_google_success_title', 'Google Play Ödemeniz Alındı!') : t('market_apple_success_title')}
           </h4>
           <p style={{ color: 'rgba(255,255,255,0.9)', margin: 0, fontSize: '0.78rem', lineHeight: '1.4' }}>
-            {applePurchaseState === 'delayed' ? t('market_apple_delayed_desc') : t('market_apple_success_desc')}
+            {applePurchaseState === 'delayed'
+              ? (isGoogle ? t('market_google_delayed_desc', 'İşleminiz onaylandı, altınlarınız birkaç saniye içinde profilinize tanımlanacaktır.') : t('market_apple_delayed_desc'))
+              : (isGoogle ? t('market_google_success_desc', 'Tebrikler! Google Play ile satın alımınız onaylandı, altınlarınız yükleniyor.') : t('market_apple_success_desc'))}
           </p>
         </div>
       );
@@ -198,7 +204,7 @@ export default function Market({ userId }: MarketProps) {
             borderRadius: '12px', padding: '10px 14px', color: '#fff',
             fontSize: '0.78rem', fontWeight: '800', textAlign: 'center'
           }}>
-            <div>{t('market_apple_error')}</div>
+            <div>{isGoogle ? t('market_google_error', 'Google Play işlemi tamamlanamadı veya iptal edildi.') : t('market_apple_error')}</div>
             {appleErrorDetail && (
               <div style={{
                 marginTop: '6px', fontWeight: '400', fontFamily: 'monospace',
@@ -215,24 +221,36 @@ export default function Market({ userId }: MarketProps) {
           disabled={applePurchaseState === 'processing'}
           style={{
             width: '100%',
-            background: 'linear-gradient(135deg, #ffffff 0%, #d1d1d6 100%)',
-            border: 'none', color: '#000', padding: '14px', borderRadius: '16px',
-            fontWeight: '900', fontSize: '0.95rem',
+            background: isGoogle 
+              ? 'linear-gradient(135deg, #01875f 0%, #00b074 100%)' 
+              : 'linear-gradient(135deg, #ffffff 0%, #d1d1d6 100%)',
+            border: 'none', 
+            color: isGoogle ? '#fff' : '#000', 
+            padding: '14px', 
+            borderRadius: '16px',
+            fontWeight: '900', 
+            fontSize: '0.95rem',
             cursor: applePurchaseState === 'processing' ? 'not-allowed' : 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            boxShadow: '0 6px 20px rgba(255,255,255,0.25)', transition: 'all 0.2s ease'
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            gap: '8px',
+            boxShadow: isGoogle ? '0 6px 20px rgba(1, 135, 95, 0.35)' : '0 6px 20px rgba(255,255,255,0.25)', 
+            transition: 'all 0.2s ease'
           }}
         >
           {applePurchaseState === 'processing' ? (
             <>
               <div className="spinner" style={{ width: '20px', height: '20px', borderWidth: '2px' }} />
-              <span>{t('market_apple_processing')}</span>
+              <span>{isGoogle ? t('market_google_processing', 'Google Play Bağlantısı Kuruluyor...') : t('market_apple_processing')}</span>
             </>
           ) : (
             <>
-              <ShieldCheck size={18} color="#000" />
+              <ShieldCheck size={18} color={isGoogle ? '#fff' : '#000'} />
               <span>
-                {t('market_apple_purchase_button', { price: isTr ? selectedPackage.priceTr : selectedPackage.priceEn })}
+                {isGoogle
+                  ? t('market_google_purchase_button', { defaultValue: '{{price}} ile Google Play\'den Satın Al', price: isTr ? selectedPackage.priceTr : selectedPackage.priceEn })
+                  : t('market_apple_purchase_button', { price: isTr ? selectedPackage.priceTr : selectedPackage.priceEn })}
               </span>
             </>
           )}
@@ -243,20 +261,18 @@ export default function Market({ userId }: MarketProps) {
             type="button"
             onClick={handleAppleRestore}
             style={{
-              background: 'none', border: 'none',
-              fontSize: '0.76rem', color: 'rgba(255,255,255,0.7)',
-              textDecoration: 'underline', cursor: 'pointer', padding: '6px 12px',
-              fontWeight: '600'
+              background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.5)',
+              fontSize: '0.74rem', textDecoration: 'underline', cursor: 'pointer', padding: '4px 8px'
             }}
           >
             {t('market_restore_purchases')}
           </button>
+          {appleRestoreMsg && (
+            <div style={{ marginTop: '4px', fontSize: '0.72rem', color: '#00e676' }}>
+              {appleRestoreMsg}
+            </div>
+          )}
         </div>
-        {appleRestoreMsg && (
-          <span style={{ fontSize: '0.74rem', color: '#ffd700', textAlign: 'center', fontWeight: '700' }}>
-            {appleRestoreMsg}
-          </span>
-        )}
       </div>
     );
   };
@@ -1039,19 +1055,10 @@ export default function Market({ userId }: MarketProps) {
               </div>
             </div>
 
-            {isIosNative() || __IS_IOS__ ? (
-              // iOS Platform StoreKit In-App Purchase Panel
+            {isNativeStore() || __IS_IOS__ ? (
+              // Native In-App Purchase Panel (iOS StoreKit & Android Google Play Billing)
               <div style={{ marginBottom: '16px' }}>
-                {renderApplePurchasePanel()}
-              </div>
-            ) : isAndroidNative() ? (
-              // Android Platform Panel
-              <div style={{
-                marginBottom: '16px', background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.12)', borderRadius: '16px', padding: '16px',
-                textAlign: 'center', color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem', lineHeight: '1.4'
-              }}>
-                {t('market_android_coming_soon')}
+                {renderNativePurchasePanel()}
               </div>
             ) : WebPaymentMethods ? (
               <Suspense fallback={<div style={{ textAlign: 'center', padding: '16px', color: '#fff' }}>Yükleniyor...</div>}>
