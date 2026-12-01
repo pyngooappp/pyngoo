@@ -8,7 +8,7 @@ import { ShieldAlert, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { generateUUID } from './utils/uuid';
 import Login from './pages/Login';
-import LandingPage from './pages/LandingPage';
+const LandingPage = !__IS_IOS__ ? lazy(() => import('./pages/LandingPage')) : null;
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 import Chats from './pages/Chats';
@@ -1772,10 +1772,12 @@ function App() {
       window.location.search.includes('oauth_login=')
     );
 
-    if (!showAuth && !Capacitor.isNativePlatform() && !isOAuthInProgress) {
+    if (LandingPage && !showAuth && !Capacitor.isNativePlatform() && !isOAuthInProgress) {
       return (
         <>
-          <LandingPage onStartApp={() => setShowAuth(true)} />
+          <Suspense fallback={null}>
+            <LandingPage onStartApp={() => setShowAuth(true)} />
+          </Suspense>
           <NetworkStatusModal />
         </>
       );

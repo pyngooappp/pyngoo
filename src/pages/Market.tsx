@@ -106,7 +106,7 @@ export default function Market({ userId }: MarketProps) {
     setApplePurchaseState('processing');
     soundManager.playCoinSound();
 
-    const isGoogle = getActiveStoreType() === 'google';
+    const isGoogle = !__IS_IOS__ && getActiveStoreType() === 'google';
     const storeLabel = isGoogle ? 'GOOGLE PLAY' : 'APPLE';
 
     const reportError = (msg: string) => {
@@ -163,7 +163,7 @@ export default function Market({ userId }: MarketProps) {
 
   const renderNativePurchasePanel = () => {
     if (!selectedPackage) return null;
-    const isGoogle = getActiveStoreType() === 'google';
+    const isGoogle = !__IS_IOS__ && getActiveStoreType() === 'google';
 
     if (!iapAvailable()) {
       return (
@@ -483,7 +483,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 150,
       priceTr: '139.99 ₺',
       priceEn: '$3.69',
-      priceUsdt: '3.70',
+      ...(!__IS_IOS__ ? { priceUsdt: '3.70' } : {}),
       oldPriceTr: '249.99 ₺',
       oldPriceEn: '$6.99',
       discountBadge: t('market_discount_badge', { pct: 45 }),
@@ -497,7 +497,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 400,
       priceTr: '279.99 ₺',
       priceEn: '$6.99',
-      priceUsdt: '7.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '7.00' } : {}),
       oldPriceTr: '549.99 ₺',
       oldPriceEn: '$13.99',
       discountBadge: t('market_discount_badge', { pct: 50 }),
@@ -512,7 +512,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 1200,
       priceTr: '699.99 ₺',
       priceEn: '$17.99',
-      priceUsdt: '18.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '18.00' } : {}),
       oldPriceTr: '1,399.99 ₺',
       oldPriceEn: '$35.99',
       discountBadge: t('market_discount_badge', { pct: 55 }),
@@ -527,7 +527,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 3500,
       priceTr: '1,399.99 ₺',
       priceEn: '$34.99',
-      priceUsdt: '35.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '35.00' } : {}),
       oldPriceTr: '3,199.99 ₺',
       oldPriceEn: '$79.99',
       discountBadge: t('market_discount_badge', { pct: 60 }),
@@ -542,7 +542,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 7000,
       priceTr: '2,799.99 ₺',
       priceEn: '$69.99',
-      priceUsdt: '70.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '70.00' } : {}),
       oldPriceTr: '6,999.99 ₺',
       oldPriceEn: '$169.99',
       discountBadge: t('market_discount_badge', { pct: 65 }),
@@ -557,7 +557,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 15000,
       priceTr: '5,999.99 ₺',
       priceEn: '$149.99',
-      priceUsdt: '150.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '150.00' } : {}),
       oldPriceTr: '14,999.99 ₺',
       oldPriceEn: '$379.99',
       discountBadge: t('market_discount_badge', { pct: 70 }),
@@ -572,7 +572,7 @@ export default function Market({ userId }: MarketProps) {
       bonus: 35000,
       priceTr: '11,999.99 ₺',
       priceEn: '$299.99',
-      priceUsdt: '300.00',
+      ...(!__IS_IOS__ ? { priceUsdt: '300.00' } : {}),
       oldPriceTr: '29,999.99 ₺',
       oldPriceEn: '$749.99',
       discountBadge: t('market_discount_badge', { pct: 75 }),

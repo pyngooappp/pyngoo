@@ -4704,7 +4704,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Orijinali Göster",
     "profile_total_diamonds_stat": "Kazanılan Elmas",
     "profile_streamer_badge_stat": "VIP Yayıncı",
-    "photo_library_label": "Fotoğraf Arşivi"
+    "photo_library_label": "Fotoğraf Arşivi",
+    "profile_creator_studio_desc": "Canlı yayın stüdyosu, elmas ilerlemesi ve çağrı yönetimi",
+    "wallet_ios_card_title": "Elmas Cüzdanım & Ödüller",
+    "wallet_ios_card_desc": "Elmas bakiyeni, seviye hedeflerini ve hediye ödüllerini görüntüle",
+    "host_center_ios_diamonds_btn": "Elmas Cüzdanım & Hedefler",
+    "wallet_creator_rewards_title": "İçerik Üretici ve Yayıncı Programı",
+    "wallet_creator_rewards_desc": "Canlı yayın ve sohbetlerinizde topladığınız elmaslar profilinizde güvenle saklanır. Seviye hedeflerine ulaştıkça yeni rozetler ve yayıncı ayrıcalıkları kazanırsınız."
   },
   en: {
     "chat_translate_btn": "Translate",
@@ -4713,7 +4719,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Show Original",
     "profile_total_diamonds_stat": "Diamonds Earned",
     "profile_streamer_badge_stat": "VIP Creator",
-    "photo_library_label": "Photo Library"
+    "photo_library_label": "Photo Library",
+    "profile_creator_studio_desc": "Live broadcast studio, diamond milestones and call management",
+    "wallet_ios_card_title": "My Diamonds & Rewards",
+    "wallet_ios_card_desc": "View your diamond balance, level milestones and gift rewards",
+    "host_center_ios_diamonds_btn": "My Diamonds & Milestones",
+    "wallet_creator_rewards_title": "Creator & Broadcaster Program",
+    "wallet_creator_rewards_desc": "Diamonds collected during live rooms and chats are safely stored in your profile. Reach milestones to unlock badges and creator perks."
   },
   de: {
     "chat_translate_btn": "Übersetzen",
@@ -4722,7 +4734,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Original anzeigen",
     "profile_total_diamonds_stat": "Verdiente Diamanten",
     "profile_streamer_badge_stat": "VIP Creator",
-    "photo_library_label": "Fotomediathek"
+    "photo_library_label": "Fotomediathek",
+    "profile_creator_studio_desc": "Live-Studio, Diamanten-Meilensteine und Anrufverwaltung",
+    "wallet_ios_card_title": "Meine Diamanten & Prämien",
+    "wallet_ios_card_desc": "Diamanten-Guthaben, Level-Ziele und Geschenkbelohnungen ansehen",
+    "host_center_ios_diamonds_btn": "Diamanten & Meilensteine",
+    "wallet_creator_rewards_title": "Creator- & Streamer-Programm",
+    "wallet_creator_rewards_desc": "Diamanten aus Live-Räumen und Chats werden sicher in deinem Profil gespeichert. Erreiche Meilensteine für Abzeichen und Vorteile."
   },
   fr: {
     "chat_translate_btn": "Traduire",
@@ -4731,7 +4749,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Afficher l'original",
     "profile_total_diamonds_stat": "Diamants gagnés",
     "profile_streamer_badge_stat": "Créatrice VIP",
-    "photo_library_label": "Photothèque"
+    "photo_library_label": "Photothèque",
+    "profile_creator_studio_desc": "Studio en direct, progression des diamants et gestion des appels",
+    "wallet_ios_card_title": "Mes Diamants & Récompenses",
+    "wallet_ios_card_desc": "Consultez vos diamants, objectifs de niveau et récompenses",
+    "host_center_ios_diamonds_btn": "Mes Diamants & Objectifs",
+    "wallet_creator_rewards_title": "Programme Créateurs & Diffuseurs",
+    "wallet_creator_rewards_desc": "Les diamants collectés en direct sont conservés dans votre profil. Atteignez vos objectifs pour débloquer des badges et avantages."
   },
   es: {
     "chat_translate_btn": "Traducir",
@@ -4740,7 +4764,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Ver original",
     "profile_total_diamonds_stat": "Diamantes ganados",
     "profile_streamer_badge_stat": "Creadora VIP",
-    "photo_library_label": "Fototeca"
+    "photo_library_label": "Fototeca",
+    "profile_creator_studio_desc": "Estudio en vivo, metas de diamantes y gestión de llamadas",
+    "wallet_ios_card_title": "Mis Diamantes y Recompensas",
+    "wallet_ios_card_desc": "Consulta tu saldo de diamantes, metas de nivel y recompensas",
+    "host_center_ios_diamonds_btn": "Mis Diamantes y Metas",
+    "wallet_creator_rewards_title": "Programa de Creadores",
+    "wallet_creator_rewards_desc": "Los diamantes que recibes en chats y salas en vivo se guardan en tu perfil. Alcanza metas para desbloquear insignias y ventajas."
   },
   ru: {
     "chat_translate_btn": "Перевести",
@@ -4749,7 +4779,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Показать оригинал",
     "profile_total_diamonds_stat": "Заработано алмазов",
     "profile_streamer_badge_stat": "VIP Автор",
-    "photo_library_label": "Фотопленка"
+    "photo_library_label": "Фотопленка",
+    "profile_creator_studio_desc": "Студия эфиров, прогресс алмазов и управление звонками",
+    "wallet_ios_card_title": "Мои алмазы и награды",
+    "wallet_ios_card_desc": "Просмотр баланса алмазов, уровней и наград за подарки",
+    "host_center_ios_diamonds_btn": "Мои алмазы и цели",
+    "wallet_creator_rewards_title": "Программа авторов",
+    "wallet_creator_rewards_desc": "Алмазы из эфиров и чатов надёжно хранятся в вашем профиле. Достигайте целей уровня, чтобы открывать значки и привилегии."
   },
   ar: {
     "chat_translate_btn": "ترجمة",
@@ -4758,7 +4794,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "عرض النص الأصلي",
     "profile_total_diamonds_stat": "الماس المكتسب",
     "profile_streamer_badge_stat": "بث VIP",
-    "photo_library_label": "مكتبة الصور"
+    "photo_library_label": "مكتبة الصور",
+    "profile_creator_studio_desc": "استوديو البث المباشر وتقدم الماس وإدارة المكالمات",
+    "wallet_ios_card_title": "محفظة الماس والمكافآت",
+    "wallet_ios_card_desc": "عرض رصيد الماس وأهداف المستوى ومكافآت الهدايا",
+    "host_center_ios_diamonds_btn": "الماس والأهداف",
+    "wallet_creator_rewards_title": "برنامج صناع المحتوى",
+    "wallet_creator_rewards_desc": "يتم حفظ الماس الذي تجمعه في البث والمحادثات بأمان في ملفك الشخصي. حقق الأهداف لفتح الشارات والمزايا."
   },
   az: {
     "chat_translate_btn": "Tərcümə et",
@@ -4767,7 +4809,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Orijinalı göstər",
     "profile_total_diamonds_stat": "Qazanılan Almaz",
     "profile_streamer_badge_stat": "VIP Yayımçı",
-    "photo_library_label": "Foto Qalereya"
+    "photo_library_label": "Foto Qalereya",
+    "profile_creator_studio_desc": "Canlı yayım studiyası, almaz irəliləyişi və zəng idarəetməsi",
+    "wallet_ios_card_title": "Almaz Cüzdanım və Mükafatlar",
+    "wallet_ios_card_desc": "Almaz balansını, səviyyə hədəflərini və hədiyyə mükafatlarını izlə",
+    "host_center_ios_diamonds_btn": "Almazlarım və Hədəflər",
+    "wallet_creator_rewards_title": "Yaradıcı və Yayımçı Proqramı",
+    "wallet_creator_rewards_desc": "Canlı yayım və söhbətlərdə topladığınız almazlar profilinizdə güvənlə saxlanılır. Səviyyə hədəflərinə çatdıqca yeni nişanlar qazanırsınız."
   },
   it: {
     "chat_translate_btn": "Traduci",
@@ -4776,7 +4824,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Mostra originale",
     "profile_total_diamonds_stat": "Diamanti guadagnati",
     "profile_streamer_badge_stat": "Creator VIP",
-    "photo_library_label": "Libreria foto"
+    "photo_library_label": "Libreria foto",
+    "profile_creator_studio_desc": "Studio live, obiettivi diamanti e gestione chiamate",
+    "wallet_ios_card_title": "I miei Diamanti e Premi",
+    "wallet_ios_card_desc": "Visualizza saldo diamanti, obiettivi di livello e premi",
+    "host_center_ios_diamonds_btn": "Diamanti e Obiettivi",
+    "wallet_creator_rewards_title": "Programma Creator",
+    "wallet_creator_rewards_desc": "I diamanti raccolti nelle dirette e nelle chat restano salvati nel tuo profilo. Raggiungi gli obiettivi per sbloccare badge e vantaggi."
   },
   pt: {
     "chat_translate_btn": "Traduzir",
@@ -4785,7 +4839,13 @@ const chatAndProfileTranslations: Record<string, Record<string, string>> = {
     "chat_hide_translation": "Mostrar original",
     "profile_total_diamonds_stat": "Diamantes ganhos",
     "profile_streamer_badge_stat": "Criadora VIP",
-    "photo_library_label": "Fototeca"
+    "photo_library_label": "Fototeca",
+    "profile_creator_studio_desc": "Estúdio ao vivo, metas de diamantes e gestão de chamadas",
+    "wallet_ios_card_title": "Meus Diamantes e Prêmios",
+    "wallet_ios_card_desc": "Veja seu saldo de diamantes, metas de nível e recompensas",
+    "host_center_ios_diamonds_btn": "Meus Diamantes e Metas",
+    "wallet_creator_rewards_title": "Programa de Criadores",
+    "wallet_creator_rewards_desc": "Os diamantes recebidos em lives e chats ficam salvos no seu perfil. Alcance metas para desbloquear emblemas e benefícios."
   }
 };
 

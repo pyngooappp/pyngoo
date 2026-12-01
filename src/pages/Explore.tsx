@@ -848,9 +848,11 @@ export default function Explore({ userId }: ExploreProps) {
                 <span style={{ fontSize: '1.4rem' }}>{medal}</span>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <span style={{ fontWeight: 800, color: '#ffd54f' }}>{WEEKLY_PRIZES[i].toLocaleString()} 💎</span>
-                  <span style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.6)' }}>
-                    ≈ {diamondsToMoney(WEEKLY_PRIZES[i], payoutIsTr, eco).toFixed(0)} {payoutIsTr ? '₺' : '$'}
-                  </span>
+                  {!__IS_IOS__ && (
+                    <span style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.6)' }}>
+                      ≈ {diamondsToMoney(WEEKLY_PRIZES[i], payoutIsTr, eco).toFixed(0)} {payoutIsTr ? '₺' : '$'}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}

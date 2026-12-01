@@ -62,29 +62,31 @@ export default function FeedbackModal({ isOpen, onClose, userId, profile }: Feed
     const emailDisplay = userEmail.trim() || 'Sistemde Kayıtlı E-posta Yok';
 
     try {
-      // 1. pyngooappp@gmail.com adresine FormSubmit AJAX ile e-posta gönder (Güvenli Token ile)
-      try {
-        await fetch('https://formsubmit.co/ajax/5b213d20ea55145536a1127efd773868', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `[Pyngoo Geri Bildirim] ${categoryLabel} - ${userName} (${emailDisplay})`,
-            _template: 'table',
-            kullanici_adi: userName,
-            kullanici_id: userId,
-            sistemdeki_eposta: emailDisplay,
-            cinsiyet: userGender,
-            kategori: categoryLabel,
-            uygulama_dili: lang,
-            tarih: currentDate,
-            kullanici_mesaji: message.trim()
-          })
-        });
-      } catch (mailErr) {
-        console.warn('Formsubmit e-posta iletimi arka planda işleniyor:', mailErr);
+      // 1. Web/Android'de FormSubmit AJAX ile e-posta gönder (iOS'ta yalnızca Supabase Edge Function kullanılır)
+      if (!__IS_IOS__) {
+        try {
+          await fetch('https://formsubmit.co/ajax/5b213d20ea55145536a1127efd773868', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `[Pyngoo Geri Bildirim] ${categoryLabel} - ${userName} (${emailDisplay})`,
+              _template: 'table',
+              kullanici_adi: userName,
+              kullanici_id: userId,
+              sistemdeki_eposta: emailDisplay,
+              cinsiyet: userGender,
+              kategori: categoryLabel,
+              uygulama_dili: lang,
+              tarih: currentDate,
+              kullanici_mesaji: message.trim()
+            })
+          });
+        } catch (mailErr) {
+          console.warn('Formsubmit e-posta iletimi arka planda işleniyor:', mailErr);
+        }
       }
 
       // 2. Telegram Moderasyon Botuna anlık bildirim gönder

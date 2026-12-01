@@ -23,19 +23,19 @@ export const isIosNative = (): boolean =>
   Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
 
 export const isAndroidNative = (): boolean =>
-  Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  !__IS_IOS__ && Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 
 export const isNativeStore = (): boolean =>
   isIosNative() || isAndroidNative();
 
 export const getActiveStoreType = (): 'apple' | 'google' | 'none' => {
   if (isIosNative()) return 'apple';
-  if (isAndroidNative()) return 'google';
+  if (!__IS_IOS__ && isAndroidNative()) return 'google';
   return 'none';
 };
 
 const REVENUECAT_IOS_API_KEY = (import.meta.env.VITE_REVENUECAT_IOS_API_KEY || '').trim();
-const REVENUECAT_GOOGLE_API_KEY = (import.meta.env.VITE_REVENUECAT_GOOGLE_API_KEY || '').trim();
+const REVENUECAT_GOOGLE_API_KEY = !__IS_IOS__ ? (import.meta.env.VITE_REVENUECAT_GOOGLE_API_KEY || '').trim() : '';
 
 export function getActiveApiKey(): string {
   if (isIosNative()) return REVENUECAT_IOS_API_KEY;
@@ -149,7 +149,7 @@ export async function purchaseGoldProduct(
     const product = products && products[0];
     if (!product) return { status: 'error', message: `steps=${steps.join('>')} | product_not_found` };
 
-    const storeTitle = isAndroidNative() ? 'Google Play' : 'Apple';
+    const storeTitle = !__IS_IOS__ && isAndroidNative() ? 'Google Play' : 'Apple';
     mark(`3. purchaseStoreProduct (${storeTitle} ödeme penceresi)...`);
     const result = await withTimeout<any>(
       Purchases.purchaseStoreProduct({ product }),

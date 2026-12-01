@@ -105,8 +105,7 @@ class AdMobService {
       this.isPreparing = false;
       return true;
     } catch (error) {
-      console.warn('⚠️ AdMob canlı reklam yüklenemedi (uygulama henüz App Store onayında olabilir), test reklamı deneniyor:', error);
-      // Canlı reklam birimi App Store incelemesindeyken test reklamına düşerek akışı koru
+      console.warn('AdMob reward ad load fallback:', error);
       try {
         const platform = Capacitor.getPlatform();
         const testAdId = platform === 'ios' ? TEST_AD_UNITS.ios : TEST_AD_UNITS.android;

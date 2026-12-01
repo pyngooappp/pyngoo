@@ -513,8 +513,8 @@ export default function Profile({ userId, onLogout }: ProfileProps) {
 
       <div style={{ padding: '0 14px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         
-        {/* 2. ERKEKLER İÇİN ALTIN MARKETİ / BAYANLAR İÇİN VIP YAYINCI MERKEZİ BANNERI */}
-        {profile.gender === 'kadin' ? (
+        {/* 2. ALTIN MARKETİ & YAYINCI MERKEZİ BANNERLARI (iOS'ta tüm kullanıcılara her iki ekran da şeffaf şekilde görünür) */}
+        {(__IS_IOS__ || profile.gender === 'kadin') && (
           <div 
             onClick={() => navigate('/host-center')}
             style={{
@@ -558,15 +558,19 @@ export default function Profile({ userId, onLogout }: ProfileProps) {
                   </span>
                 </div>
                 <p style={{ margin: '3px 0 0 0', fontSize: '0.76rem', color: 'rgba(255,255,255,0.7)' }}>
-                  {t('profile_streamer_center_desc', 'Canlı yayın paneli, dolar kazançların ve çağrı yönetimi')}
+                  {__IS_IOS__
+                    ? t('profile_creator_studio_desc', 'Canlı yayın stüdyosu, elmas ilerlemesi ve çağrı yönetimi')
+                    : t('profile_streamer_center_desc', 'Canlı yayın paneli, elmas ödülleri ve çağrı yönetimi')}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
-                  <span style={{
-                    fontSize: '0.68rem', fontWeight: '900', color: '#2ecc71',
-                    background: 'rgba(46, 204, 113, 0.18)', padding: '2px 6px', borderRadius: '6px'
-                  }}>
-                    {t('profile_studio_rate')}
-                  </span>
+                  {!__IS_IOS__ && (
+                    <span style={{
+                      fontSize: '0.68rem', fontWeight: '900', color: '#2ecc71',
+                      background: 'rgba(46, 204, 113, 0.18)', padding: '2px 6px', borderRadius: '6px'
+                    }}>
+                      {t('profile_studio_rate')}
+                    </span>
+                  )}
                   <span style={{ fontSize: '0.68rem', color: '#ffd700', fontWeight: '800' }}>
                     {t('profile_open_studio')}
                   </span>
@@ -584,8 +588,9 @@ export default function Profile({ userId, onLogout }: ProfileProps) {
               <ChevronRight size={19} color="#000" />
             </div>
           </div>
-        ) : (
-          /* Erkekler İçin Altın Marketi */
+        )}
+        {(__IS_IOS__ || profile.gender !== 'kadin') && (
+          /* Altın Marketi */
           <div 
             onClick={() => navigate('/market')}
             style={{
@@ -665,10 +670,10 @@ export default function Profile({ userId, onLogout }: ProfileProps) {
             </div>
             <div>
               <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '800', color: '#fff' }}>
-                {t('profile_wallet_card_title')}
+                {__IS_IOS__ ? t('wallet_ios_card_title') : t('profile_wallet_card_title')}
               </h4>
               <p style={{ margin: '2px 0 0 0', fontSize: '0.75rem', color: 'rgba(255,255,255,0.65)' }}>
-                {t('profile_wallet_card_desc')}
+                {__IS_IOS__ ? t('wallet_ios_card_desc') : t('profile_wallet_card_desc')}
               </p>
             </div>
           </div>

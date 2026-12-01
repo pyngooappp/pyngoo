@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useOutletContext, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { Video, Mic } from 'lucide-react';
 import VoiceChat from '../components/VoiceChat';
 import DailyRewards from '../components/DailyRewards';
-import StreamerRecruitmentModal from '../components/StreamerRecruitmentModal';
+const StreamerRecruitmentModal = !__IS_IOS__ ? lazy(() => import('../components/StreamerRecruitmentModal')) : null;
 import { soundManager } from '../utils/SoundManager';
 import { useTranslation } from 'react-i18next';
 import { generateUUID } from '../utils/uuid';
@@ -668,16 +668,20 @@ export default function Home({ userId }: HomeProps) {
         />
       )}
 
-      {/* Kadın Kullanıcılar İçin Göz Alıcı Yayıncı Ol & Para Kazan Modalı */}
-      <StreamerRecruitmentModal
-        isOpen={showStreamerModal}
-        onClose={() => setShowStreamerModal(false)}
-        userId={userId}
-        profile={profile}
-        onStreamerActivated={(newProf) => {
-          setProfile(newProf);
-        }}
-      />
+      {/* Kadın Kullanıcılar İçin Yayıncı Modalı (yalnızca Web/Android) */}
+      {StreamerRecruitmentModal && showStreamerModal && (
+        <Suspense fallback={null}>
+          <StreamerRecruitmentModal
+            isOpen={showStreamerModal}
+            onClose={() => setShowStreamerModal(false)}
+            userId={userId}
+            profile={profile}
+            onStreamerActivated={(newProf) => {
+              setProfile(newProf);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Onay Pop-up'ı (Bağlan/Geç) - Yayıncı Kadınlarda Ultra Cazip VIP Çağrı Kartı */}
       {pendingMatchData && (

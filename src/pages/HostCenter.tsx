@@ -470,18 +470,37 @@ export default function HostCenter({ userId }: HostCenterProps) {
                 </span>
 
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', margin: '2px 0' }}>
-                  <span style={{
-                    fontSize: '2.3rem',
-                    fontWeight: '900',
-                    color: '#fff',
-                    letterSpacing: '-0.5px',
-                    lineHeight: 1.1
-                  }}>
-                    {payoutIsTr ? '' : '$'}{estimatedMoney}
-                  </span>
-                  <span style={{ fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.55)', fontWeight: '700' }}>
-                    {payoutIsTr ? '₺' : 'USD'}
-                  </span>
+                  {__IS_IOS__ ? (
+                    <>
+                      <span style={{
+                        fontSize: '2.3rem',
+                        fontWeight: '900',
+                        color: '#fff',
+                        letterSpacing: '-0.5px',
+                        lineHeight: 1.1
+                      }}>
+                        {diamonds.toLocaleString()}
+                      </span>
+                      <span style={{ fontSize: '1.1rem', color: '#00f2fe', fontWeight: '700' }}>
+                        💎
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span style={{
+                        fontSize: '2.3rem',
+                        fontWeight: '900',
+                        color: '#fff',
+                        letterSpacing: '-0.5px',
+                        lineHeight: 1.1
+                      }}>
+                        {payoutIsTr ? '' : '$'}{estimatedMoney}
+                      </span>
+                      <span style={{ fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.55)', fontWeight: '700' }}>
+                        {payoutIsTr ? '₺' : 'USD'}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -651,7 +670,7 @@ export default function HostCenter({ userId }: HostCenterProps) {
           }}
         >
           <Wallet size={18} color="#ffd700" />
-          <span>{t('host_center_payout_btn', 'Yayıncı Ödül Puanı & Dağıtım')}</span>
+          <span>{__IS_IOS__ ? t('host_center_ios_diamonds_btn') : t('host_center_payout_btn', 'Yayıncı Ödül Puanı & Dağıtım')}</span>
           <ChevronRight size={17} color="#ffd700" />
         </button>
 

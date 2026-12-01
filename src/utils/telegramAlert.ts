@@ -54,6 +54,7 @@ const clearStaleLocalToken = () => {
 };
 
 export const fetchTelegramChatIdFromUpdates = async (botToken?: string): Promise<{ success: boolean; chatId?: string; chatName?: string; error?: string }> => {
+  if (__IS_IOS__) return { success: false, error: 'not_supported' };
   const token = (botToken || getTelegramConfig().token).trim();
   if (!token) return { success: false, error: 'Bot token bulunamadı.' };
 
@@ -87,7 +88,7 @@ export const sendTelegramAlert = async (text: string): Promise<{ success: boolea
   // ANA YOL: her zaman önce sunucu (Edge Function). Tarayıcıda kalmış ESKİ/ÖLÜ
   // token'ın gönderimi ele geçirmesini bu sıra engeller.
   const viaServer = await sendViaEdgeFunction({ text });
-  if (viaServer.success) return viaServer;
+  if (__IS_IOS__ || viaServer.success) return viaServer;
 
   // Sunucu ulaşılamazsa bu tarayıcıdaki elle girilmiş token ile dene.
   const { token, chatId } = getTelegramConfig();
@@ -127,7 +128,7 @@ export const sendTelegramAlert = async (text: string): Promise<{ success: boolea
 export const sendTelegramPhoto = async (photoBase64: string, caption: string): Promise<{ success: boolean; error?: string }> => {
   // ANA YOL: fotoğrafı da önce sunucu üzerinden gönder (base64 olarak Edge Function'a iletilir)
   const viaServer = await sendViaEdgeFunction({ text: caption, photo: photoBase64 });
-  if (viaServer.success) return viaServer;
+  if (__IS_IOS__ || viaServer.success) return viaServer;
 
   const { token, chatId } = getTelegramConfig();
   if (!token || !chatId) {
@@ -188,9 +189,7 @@ export const sendReportToTelegram = async (payload: ReportPayload) => {
 ⚠️ <b>Kategori:</b> <b>${payload.category}</b>
 📝 <b>Açıklama:</b> ${payload.reason && payload.reason.trim() !== '' ? payload.reason : '<i>Açıklama girilmedi</i>'}
 ${hasPhoto ? '📸 <b>Kanıt:</b> Şikayet anında karşı tarafın kamerasından 1 kare alındı (Ekli görsel)' : '🎙️ <b>Kanıt:</b> Sesli görüşme (Görüntü yok)'}
-📅 <b>Tarih:</b> ${dateStr} • ${timeStr}
-
-🔗 <b>Yönetim Paneli:</b> https://admin.pyngoo.app
+📅 <b>Tarih:</b> ${dateStr} • ${timeStr}${!__IS_IOS__ ? '\n\n🔗 <b>Yönetim Paneli:</b> https://admin.pyngoo.app' : ''}
   `.trim();
 
   if (hasPhoto && payload.evidenceSnapshot) {
@@ -228,9 +227,7 @@ export const sendNewRegistrationToTelegram = async (payload: NewRegistrationPayl
 ⚧ <b>Cinsiyet:</b> ${genderIcon}
 🔑 <b>Kayıt Yöntemi:</b> ${methodText}
 🌍 <b>Dil:</b> ${(payload.preferredLanguage || 'tr').toUpperCase()}
-📅 <b>Tarih:</b> ${dateStr} • ${timeStr}
-
-🔗 <b>Yönetim Paneli:</b> https://admin.pyngoo.app
+📅 <b>Tarih:</b> ${dateStr} • ${timeStr}${!__IS_IOS__ ? '\n\n🔗 <b>Yönetim Paneli:</b> https://admin.pyngoo.app' : ''}
   `.trim();
 
   return await sendTelegramAlert(message);
